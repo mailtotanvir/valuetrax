@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>valuetrax — ePMO & Vendor FinOps Cockpit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <!-- Backing Glows -->
+    <div class="radial-glow glow-top"></div>
+    <div class="radial-glow glow-bottom"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">📊</span>
+                <div class="logo-text">
+                    <h1>valuetrax</h1>
+                    <p>ePMO & Vendor FinOps Swarm Intelligence System</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="pulse-indicator"></span>
+                <span>Swarm Monitor: ONLINE</span>
+            </div>
+        </header>
+
+        <!-- TOP SCOREBOARD METRICS -->
+        <section class="metrics-grid">
+            <div class="metric-card glass-card">
+                <div class="card-radial-glow blue"></div>
+                <div class="metric-label">Active Portfolio Projects</div>
+                <h2 id="metric-projects" class="metric-value">3</h2>
+            </div>
+            <div class="metric-card glass-card">
+                <div class="card-radial-glow green"></div>
+                <div class="metric-label">Active Vendor Agreements</div>
+                <h2 id="metric-vendors" class="metric-value">2</h2>
+            </div>
+            <div class="metric-card glass-card">
+                <div class="card-radial-glow purple"></div>
+                <div class="metric-label">SLA Compliance Rating</div>
+                <h2 id="metric-sla" class="metric-value">91.7%</h2>
+            </div>
+            <div class="metric-card glass-card">
+                <div class="card-radial-glow gold"></div>
+                <div class="metric-label">Cumulative Swarm Burn-Rate</div>
+                <h2 id="metric-burn" class="metric-value">$0.00</h2>
+            </div>
+        </section>
+
+        <!-- MAIN EXECUTIVE DASHBOARD GRID -->
+        <div class="dashboard-grid">
+            
+            <!-- LEFT COLUMN: PORTFOLIO & FINOPS -->
+            <div class="left-column">
+                
+                <!-- PORTFOLIO PROJECTS PANEL (RAG GRID) -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>📁 Portfolio Projects Health (RAG)</h3>
+                        <span class="pill">Real-Time Registry</span>
+                    </div>
+                    <div class="project-registry-list" id="project-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- 🪙 FINOPS & TOKEN ECONOMICS PANEL -->
+                <div class="glass-card finops-card">
+                    <div class="card-header">
+                        <h3>🪙 FinOps & Agent Token Economics</h3>
+                        <span class="pill success">Optimal Efficiency</span>
+                    </div>
+                    
+                    <div class="finops-flex-grid">
+                        <div class="finops-stat">
+                            <span class="detail-label">Task per Token (TPT)</span>
+                            <p id="finops-tpt" class="finops-val">0.000</p>
+                            <span class="finops-sub">Resolutions / 100k Tokens</span>
+                        </div>
+                        <div class="finops-stat">
+                            <span class="detail-label">Tokens Consumed</span>
+                            <p id="finops-tokens" class="finops-val">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Provider Cost Comparison Matrix -->
+                    <div class="provider-eval-container">
+                        <span class="detail-label" style="display: block; margin-bottom: 0.5rem;">Provider Cost Evaluation Matrix</span>
+                        <table class="provider-eval-table">
+                            <thead>
+                                <tr>
+                                    <th>Model Name</th>
+                                    <th>Input / 1M</th>
+                                    <th>Output / 1M</th>
+                                    <th>Task Acc.</th>
+                                    <th>Latency</th>
+                                </tr>
+                            </thead>
+                            <tbody id="provider-eval-rows">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ENTERPRISE PPM CONNECT & MCP BRIDGE -->
+                <div class="glass-card ppm-bridge-card">
+                    <div class="card-header">
+                        <h3>🔌 Enterprise PPM Connect & MCP Router</h3>
+                        <span class="pill success" style="background: rgba(16, 185, 129, 0.12)">MCP Server Active</span>
+                    </div>
+                    <p class="hitl-desc" style="margin-bottom: 0.8rem">Bi-directional standard REST & Model Context Protocol (MCP) endpoints synced with PPM systems of record.</p>
+                    
+                    <div class="ppm-systems-list" id="ppm-systems-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- STATE STEPPER PANEL -->
+                <div class="glass-card" id="stepper-card">
+                    <div class="card-header">
+                        <h3>🚀 Swarm Remediation Stepper</h3>
+                        <span id="active-status-pill" class="pill status-pill">NO ACTIVE REMEDIATION</span>
+                    </div>
+                    <div class="stepper-horizontal">
+                        <div class="step-item" id="step-planning">
+                            <div class="step-circle">1</div>
+                            <span class="step-label">Analysis</span>
+                        </div>
+                        <div class="step-line" id="line-planning"></div>
+                        <div class="step-item" id="step-g1">
+                            <div class="step-circle">2</div>
+                            <span class="step-label">Gate 1: Review</span>
+                        </div>
+                        <div class="step-line" id="line-g1"></div>
+                        <div class="step-item" id="step-g2">
+                            <div class="step-circle">3</div>
+                            <span class="step-label">Gate 2: Audit</span>
+                        </div>
+                        <div class="step-line" id="line-g2"></div>
+                        <div class="step-item" id="step-completed">
+                            <div class="step-circle">✓</div>
+                            <span class="step-label">Archived</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HUMAN OVERSIGHT GATE OVERLAY -->
+                <div class="glass-card hitl-panel hidden" id="hitl-panel">
+                    <div class="card-header">
+                        <h3 id="hitl-title">🚦 Manual PMO Oversight Review</h3>
+                        <span class="pill danger">PENDING APPROVAL</span>
+                    </div>
+                    <p class="hitl-desc">The multi-agent FinOps swarm has paused execution to secure budget shifts or formal service credit penalties. Inspect details on the inspector.</p>
+                    <div class="form-group">
+                        <label for="hitl-feedback">Reviewer Comments / Instructions</label>
+                        <textarea id="hitl-feedback" rows="2" placeholder="Provide adjustment requests if rejecting, otherwise click Approve to write-off..."></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary flex-1" onclick="submitPMOHITL('REJECTED')">Reject & Revise</button>
+                        <button class="btn btn-primary flex-1" onclick="submitPMOHITL('APPROVED')">Approve & Settle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: TRACES & INSPECTOR -->
+            <div class="right-column">
+                
+                <!-- TRACE STREAM CONSOLE -->
+                <div class="glass-card terminal-card">
+                    <div class="card-header">
+                        <h3>💬 Swarm traces & FinOps Audit</h3>
+                        <span class="pill success">Live Auditor Log</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-logs">
+                        <div class="terminal-line system">Waiting for project risk alert or SLA compliance breach telemetry...</div>
+                    </div>
+                </div>
+
+                <!-- ACTIVE REMEDIATION INSPECTOR -->
+                <div class="glass-card inspector-card">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" id="tab-btn-spec" onclick="switchTab('tab-spec')">Active Risk Audit</button>
+                        <button class="tab-btn" id="tab-btn-proposal" onclick="switchTab('tab-proposal')">Remediation Proposal</button>
+                    </div>
+                    <div class="tabs-body">
+                        <!-- Active audit -->
+                        <div class="tab-pane active" id="tab-spec">
+                            <div class="empty-state">No active analysis loaded. Trigger a simulated risk or SLA event.</div>
+                        </div>
+                        
+                        <!-- Proposed reallocations/penalties -->
+                        <div class="tab-pane" id="tab-proposal">
+                            <div class="empty-state">No proposed action strategy generated yet. Ingest an active case stream.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VENDORS & CONTRACT SLA REGISTRY -->
+                <div class="glass-card vendor-registry-card">
+                    <div class="card-header">
+                        <h3>🤝 Vendor Agreements & SLA Meters</h3>
+                        <span class="pill">SLA Scoreboard</span>
+                    </div>
+                    <div class="vendor-list-grid" id="vendor-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECENT CASE LOGS -->
+        <section class="glass-card historic-grid">
+            <div class="card-header">
+                <h3>📜 Portfolio Intervention History</h3>
+                <span class="pill">Historic Ledger</span>
+            </div>
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Case ID</th>
+                            <th>Case Title</th>
+                            <th>Type</th>
+                            <th>Workflow Cost</th>
+                            <th>Status</th>
+                            <th>Trigger Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-rows">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
