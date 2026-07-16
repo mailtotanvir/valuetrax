@@ -8,9 +8,13 @@ To safeguard enterprise finances and secure system changes, `valuetrax` enforces
 
 ## 📊 Executive FinOps Cockpit Console
 
-The platform provides a futuristic frosted-glass executive dashboard featuring multi-criteria portfolio scoreboard gauges, active RAG status charts, interactive model-cost comparison boards, trace logs, and side-by-side strategy inspectors:
+### 📊 FinOps Cockpit Dashboard Views
 
-![valuetrax ePMO FinOps Cockpit Dashboard](static/dashboard.png)
+![Dashboard View 1](static/dashboard.png)
+
+![Dashboard View 2](static/dashboard%202.png)
+
+![Dashboard View 3](static/dashboard%203.png)
 
 ---
 
