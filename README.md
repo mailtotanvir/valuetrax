@@ -10,11 +10,9 @@ To safeguard enterprise finances and secure system changes, `valuetrax` enforces
 
 ### 📊 FinOps Cockpit Dashboard Views
 
-![Dashboard View 1](static/dashboard.png)
+![Dashboard View 1](static/dashboard%202.png)
 
-![Dashboard View 2](static/dashboard%202.png)
-
-![Dashboard View 3](static/dashboard%203.png)
+![Dashboard View 2](static/dashboard%203.png)
 
 ---
 
